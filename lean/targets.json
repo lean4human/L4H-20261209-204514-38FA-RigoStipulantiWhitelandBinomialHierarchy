@@ -24,6 +24,30 @@
           "value": "这个问题考察在一阶二项式复杂度无界的情况下，能否让任意指定阶数成为首次区分所有等长不同因子所需的阶数。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique empty factor occurs at length zero, the empty pattern has one selection, and height two requires the one adjacent comparison from order one to two.",
+        "correspondence": {
+          "conclusion": "Every adjacent pair through the terminal level separates strictly on infinitely many lengths. At the terminal level the two complexities agree at every length.",
+          "correspondence": "The frozen README fixes the same quantifier order and the three conjuncts of wishpool_target_prop. The source definitions govern the local finite factor and profile representations.",
+          "definitions": "The paper’s factor complexity on page 1 and Definitions 1.1–1.4 correspond to contiguous factors, scattered selections, distinct profiles for patterns through the given order, and infinitely many strict lengths.",
+          "hypotheses": "The target fixes a height of at least two and saves the alphabet bound in Fin 4. The chosen infinite word must have unbounded first complexity.",
+          "reviewer": "site-review-9J5meFuCe3NUMnUjKv0OzoAEo8hKFAjJW_HdCjgNPUE",
+          "scope": "The registration takes existence with at most four letters at every height at least two. The level-one obstruction and the morphic witness refinements have separate source coordinates.",
+          "source_statement": "Question C in §7.1, page 30 of arXiv:2201.04603v2, asks for an unbounded first complexity and a strict finite hierarchy ending at factor complexity. It then asks about morphic form."
+        },
+        "dependencies": "The frozen Target imports Mathlib and defines its own factor and profile objects. The separate proof cites ThueMorseFactorRigidity.result at the pinned TrureTuring revision.",
+        "domains": "The word is Nat → Fin 4. Lengths and orders are natural numbers, factors are finite words of fixed length, and patterns range over all lengths through the current order.",
+        "evidence": {
+          "audit_sha256": "f0e3777fc5bc5b35baa0096de143aaabfac8eae191424d9e8d2d06cc5c26d47b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0a57fa8dcaca8e1e056bfa7508a84f7482e41d112a2902463f3b14ab83ce3595"
+        },
+        "nonvacuity": "Every height from two upwards requires an actual word and at least one infinite set of strict lengths. The unboundedness condition demands a witness for each natural bound.",
+        "preparer": "site-publication-7be178a49e3d4d8f87d64b3750f2d1ad0a01b20f",
+        "reviewer": "site-review-9J5meFuCe3NUMnUjKv0OzoAEo8hKFAjJW_HdCjgNPUE",
+        "source_sha256": "6d378edeeb328b02f04dcdf76e6723c44fac83fe90415011ed65717d525c4003",
+        "target_digest": "a5b7380e95d61ea70fccaddac5bbc87f705f29712d73353bc64e446b21d60421"
+      },
       "source": {
         "authors": [
           "Michel Rigo",
@@ -36,7 +60,7 @@
         "revision": "7be178a49e3d4d8f87d64b3750f2d1ad0a01b20f",
         "sha256": "6d378edeeb328b02f04dcdf76e6723c44fac83fe90415011ed65717d525c4003"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a5b7380e95d61ea70fccaddac5bbc87f705f29712d73353bc64e446b21d60421"
     }
   }
