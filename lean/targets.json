@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-204514-38FA-RigoStipulantiWhitelandBinomialHierarchy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A=\\{0,1,2,3\\}$. For an infinite word $w\\in A^{\\mathbb N}$, let $L_n(w)$ be its set of distinct contiguous factors of length $n$, and let $p_w(n)=|L_n(w)|$. For finite words $u,x\\in A^*$, let $\\binom{u}{x}$ count the strictly increasing choices of positions in $u$ that spell $x$. Two factors $u,v$ are $k$-binomially equivalent if $\\binom{u}{x}=\\binom{v}{x}$ for every $x$ of length at most $k$. Write $b_w^{(k)}(n)$ for the number of these equivalence classes represented in $L_n(w)$. Write $f\\prec g$ if $f(n)<g(n)$ for infinitely many $n$.\n\nFor every integer $\\ell\\ge2$, does there exist such a word $w$, which may depend on $\\ell$, whose first binomial complexity $b_w^{(1)}$ is unbounded and whose hierarchy satisfies\n$$\nb_w^{(j)}\\prec b_w^{(j+1)}\\quad(1\\le j<\\ell),\n\\qquad b_w^{(\\ell)}(n)=p_w(n)\\quad\\text{for every }n\\ge0\\,?\n$$",
+          "title": "Rigo–Stipulanti–Whiteland Question C on strict binomial complexity hierarchies (levels ℓ ≥ 2)",
+          "value": "The question asks whether any prescribed order can be the first order whose counts distinguish every pair of distinct same-length factors, even with unbounded first binomial complexity."
+        },
+        "zh": {
+          "statement": "设 $A=\\{0,1,2,3\\}$。对无限词 $w\\in A^{\\mathbb N}$，记 $L_n(w)$ 为其中所有不同的长度为 $n$ 的连续因子组成的集合，并令 $p_w(n)=|L_n(w)|$。对有限词 $u,x\\in A^*$，记 $\\binom{u}{x}$ 为在 $u$ 中按严格递增的下标选取字母、依次得到 $x$ 的选法数。若对每个长度不超过 $k$ 的 $x$ 都有 $\\binom{u}{x}=\\binom{v}{x}$，则称两个因子 $u,v$ 为 $k$-二项式等价。记 $b_w^{(k)}(n)$ 为 $L_n(w)$ 中出现的这类等价类的个数。若 $f(n)<g(n)$ 对无穷多个 $n$ 成立，则记 $f\\prec g$。\n\n对每个整数 $\\ell\\ge2$，是否都存在这样的无限词 $w$，使其一阶二项式复杂度 $b_w^{(1)}$ 无界，并满足\n$$\nb_w^{(j)}\\prec b_w^{(j+1)}\\quad(1\\le j<\\ell),\n\\qquad b_w^{(\\ell)}(n)=p_w(n)\\quad\\text{对所有 }n\\ge0\\,?\n$$\n词 $w$ 可以依赖于 $\\ell$。",
+          "title": "关于严格二项式复杂度层级的 Rigo–Stipulanti–Whiteland 问题 C（ℓ ≥ 2）",
+          "value": "这个问题考察在一阶二项式复杂度无界的情况下，能否让任意指定阶数成为首次区分所有等长不同因子所需的阶数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Rigo",
+          "Manon Stipulanti",
+          "Markus A. Whiteland"
+        ],
+        "locator": "§7.1, Question C, p. 30, existence part at heights ℓ ≥ 2. See also Remark 7.1 (p. 30) and the pure morphic follow-up (pp. 30–31).",
+        "path": "README.md",
+        "prior_credit": "The authors prove a pure morphic example at height three in Theorem 7.4. Their Remark 7.1 implies that equality at height one forces ultimate periodicity, which gives bounded factor complexity and contradicts the unboundedness condition. The cited TrureTuring result proves the existence part at every height at least two with at most four letters. The companion morphic_result gives a letter-to-letter coding of a morphism fixed point.",
+        "revision": "7be178a49e3d4d8f87d64b3750f2d1ad0a01b20f",
+        "sha256": "6d378edeeb328b02f04dcdf76e6723c44fac83fe90415011ed65717d525c4003"
+      },
+      "state": "preparing",
+      "target_digest": "a5b7380e95d61ea70fccaddac5bbc87f705f29712d73353bc64e446b21d60421"
+    }
+  }
 }
