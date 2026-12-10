@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A=\\{0,1,2,3\\}$. For an infinite word $w\\in A^{\\mathbb N}$",
+      "id": "word-domain",
+      "lean_fragment": "∃ word : Nat → Fin 4,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $L_n(w)$ be its set of distinct contiguous factors of length $n$, and let $p_w(n)=|L_n(w)|$.",
+      "id": "factors",
+      "lean_fragment": "def RigoStipulantiWhitelandC.wordFactor {A : Type*} (word : Nat → A)\n    (n i : Nat) : Fin n → A :=\n  fun k => word (i + k)\n\n/-- The distinct occurring factors of length `n`. -/\nnoncomputable def RigoStipulantiWhitelandC.wordFactorSet {A : Type*} [Fintype A]\n    (word : Nat → A) (n : Nat) : Finset (Fin n → A) := by\n  classical\n  exact Finset.univ.filter fun w => ∃ i, w = RigoStipulantiWhitelandC.wordFactor word n i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For finite words $u,x\\in A^*$, let $\\binom{u}{x}$ count the strictly increasing choices of positions in $u$ that spell $x$.",
+      "id": "scattered-count",
+      "lean_fragment": "def RigoStipulantiWhitelandC.scatteredCount {A : Type*} [DecidableEq A] : List A → List A → Nat\n  | [], _ => 1\n  | _ :: _, [] => 0\n  | letter :: pattern, first :: source =>\n      RigoStipulantiWhitelandC.scatteredCount (letter :: pattern) source +\n        if letter = first then RigoStipulantiWhitelandC.scatteredCount pattern source else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two factors $u,v$ are $k$-binomially equivalent if $\\binom{u}{x}=\\binom{v}{x}$ for every $x$ of length at most $k$. Write $b_w^{(k)}(n)$ for the number of these equivalence classes represented in $L_n(w)$.",
+      "id": "profiles",
+      "lean_fragment": "def RigoStipulantiWhitelandC.binomialProfile {A : Type*} [DecidableEq A] {n : Nat}\n    (k : Nat) (factor : Fin n → A) :\n    (length : Fin (k + 1)) → (Fin length.val → A) → Nat :=\n  fun _ pattern => RigoStipulantiWhitelandC.scatteredCount (List.ofFn pattern) (List.ofFn factor)\n\n/-- The number of binomial equivalence classes among the occurring factors. -/\nnoncomputable def RigoStipulantiWhitelandC.binomialAt {A : Type*} [Fintype A] [DecidableEq A]\n    (word : Nat → A) (k n : Nat) : Nat := by\n  classical\n  exact ((RigoStipulantiWhitelandC.wordFactorSet word n).image\n    (RigoStipulantiWhitelandC.binomialProfile k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $f\\prec g$ if $f(n)<g(n)$ for infinitely many $n$.",
+      "id": "comparison",
+      "lean_fragment": "Set.Infinite {n | RigoStipulantiWhitelandC.binomialAt word j n <\n        RigoStipulantiWhitelandC.binomialAt word (j + 1) n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $\\ell\\ge2$, does there exist such a word $w$, which may depend on $\\ell$,",
+      "id": "height-and-witness",
+      "lean_fragment": "∀ ell : Nat, 2 ≤ ell → ∃ word : Nat → Fin 4,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Unboundedness means that for every $M\\in\\mathbb N$ there exists $n\\in\\mathbb N$ with $b_w^{(1)}(n)>M$.",
+      "id": "unbounded-first-level",
+      "lean_fragment": "∀ bound : Nat, ∃ n : Nat, bound < RigoStipulantiWhitelandC.binomialAt word 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b_w^{(j)}\\prec b_w^{(j+1)}\\quad(1\\le j<\\ell),",
+      "id": "adjacent-levels",
+      "lean_fragment": "∀ j : Nat, 1 ≤ j → j < ell →\n      Set.Infinite {n | RigoStipulantiWhitelandC.binomialAt word j n <\n        RigoStipulantiWhitelandC.binomialAt word (j + 1) n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b_w^{(\\ell)}(n)=p_w(n)\\quad\\text{for every }n\\ge0",
+      "id": "terminal-equality",
+      "lean_fragment": "∀ n : Nat, RigoStipulantiWhitelandC.binomialAt word ell n =\n      RigoStipulantiWhitelandC.factorComplexity word n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7be178a49e3d4d8f87d64b3750f2d1ad0a01b20f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target fixes four available letters and requires a witness for each height at least two. Its first complexity is unbounded, adjacent levels strictly separate at infinitely many lengths, and the final level equals factor complexity at every length.",
+      "credit": "Michel Rigo, Manon Stipulanti, and Markus A. Whiteland pose Question C in arXiv:2201.04603v2 and prove the height-three case in Theorem 7.4. TrureTuring supplies the fixed Lean theorem for every registered height.",
+      "motivation": "Counting longer scattered subwords refines the classification of contiguous factors. Question C asks whether unbounded first complexity can coexist with a prescribed finite order at which the profiles distinguish all factors.",
+      "statement": "Let $A=\\{0,1,2,3\\}$. For an infinite word $w\\in A^{\\mathbb N}$, let $L_n(w)$ be its set of distinct contiguous factors of length $n$, and let $p_w(n)=|L_n(w)|$. For finite words $u,x\\in A^*$, let $\\binom{u}{x}$ count the strictly increasing choices of positions in $u$ that spell $x$. Two factors $u,v$ are $k$-binomially equivalent if $\\binom{u}{x}=\\binom{v}{x}$ for every $x$ of length at most $k$. Write $b_w^{(k)}(n)$ for the number of these equivalence classes represented in $L_n(w)$. Write $f\\prec g$ if $f(n)<g(n)$ for infinitely many $n$.\n\nFor every integer $\\ell\\ge2$, does there exist such a word $w$, which may depend on $\\ell$, whose first binomial complexity $b_w^{(1)}$ is unbounded and whose hierarchy satisfies\n$$\nb_w^{(j)}\\prec b_w^{(j+1)}\\quad(1\\le j<\\ell),\n\\qquad b_w^{(\\ell)}(n)=p_w(n)\\quad\\text{for every }n\\ge0\\,?\n$$",
+      "title": "Rigo–Stipulanti–Whiteland Question C on strict binomial complexity hierarchies (levels ℓ ≥ 2)"
+    },
+    "zh": {
+      "contribution": "冻结目标固定四个可用字母。每个至少为二的层数都要求一个见证词，使一阶复杂度无界，每对相邻阶在无穷多个长度处严格分离，终止阶在所有长度处达到因子复杂度。",
+      "credit": "Michel Rigo、Manon Stipulanti 和 Markus A. Whiteland 在 arXiv:2201.04603v2 提出问题 C，并在定理 7.4 证明第三层的情形。TrureTuring 的固定 Lean 声明涵盖本题的全部层数。",
+      "motivation": "按更长的散布子词计数可以细化连续因子的等价类。问题 C 问一阶复杂度无界时，能否指定一个区分所有等长因子的终止阶数。",
+      "statement": "设 $A=\\{0,1,2,3\\}$。对无限词 $w\\in A^{\\mathbb N}$，记 $L_n(w)$ 为其中所有不同的长度为 $n$ 的连续因子组成的集合，并令 $p_w(n)=|L_n(w)|$。对有限词 $u,x\\in A^*$，记 $\\binom{u}{x}$ 为在 $u$ 中按严格递增的下标选取字母、依次得到 $x$ 的选法数。若对每个长度不超过 $k$ 的 $x$ 都有 $\\binom{u}{x}=\\binom{v}{x}$，则称两个因子 $u,v$ 为 $k$-二项式等价。记 $b_w^{(k)}(n)$ 为 $L_n(w)$ 中出现的这类等价类的个数。若 $f(n)<g(n)$ 对无穷多个 $n$ 成立，则记 $f\\prec g$。\n\n对每个整数 $\\ell\\ge2$，是否都存在这样的无限词 $w$，使其一阶二项式复杂度 $b_w^{(1)}$ 无界，并满足\n$$\nb_w^{(j)}\\prec b_w^{(j+1)}\\quad(1\\le j<\\ell),\n\\qquad b_w^{(\\ell)}(n)=p_w(n)\\quad\\text{对所有 }n\\ge0\\,?\n$$\n词 $w$ 可以依赖于 $\\ell$。",
+      "title": "关于严格二项式复杂度层级的 Rigo–Stipulanti–Whiteland 问题 C（ℓ ≥ 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-204514-38FA-RigoStipulantiWhitelandBinomialHierarchy",
+  "review_scope": {
+    "boundary_cases": "The unique empty factor occurs at length zero, the empty pattern has one selection, and height two requires the one adjacent comparison from order one to two.",
+    "correspondence": {
+      "conclusion": "Every adjacent pair through the terminal level separates strictly on infinitely many lengths. At the terminal level the two complexities agree at every length.",
+      "correspondence": "The frozen README fixes the same quantifier order and the three conjuncts of wishpool_target_prop. The source definitions govern the local finite factor and profile representations.",
+      "definitions": "The paper’s factor complexity on page 1 and Definitions 1.1–1.4 correspond to contiguous factors, scattered selections, distinct profiles for patterns through the given order, and infinitely many strict lengths.",
+      "hypotheses": "The target fixes a height of at least two and saves the alphabet bound in Fin 4. The chosen infinite word must have unbounded first complexity.",
+      "reviewer": "site-review-9J5meFuCe3NUMnUjKv0OzoAEo8hKFAjJW_HdCjgNPUE",
+      "scope": "The registration takes existence with at most four letters at every height at least two. The level-one obstruction and the morphic witness refinements have separate source coordinates.",
+      "source_statement": "Question C in §7.1, page 30 of arXiv:2201.04603v2, asks for an unbounded first complexity and a strict finite hierarchy ending at factor complexity. It then asks about morphic form."
+    },
+    "dependencies": "The frozen Target imports Mathlib and defines its own factor and profile objects. The separate proof cites ThueMorseFactorRigidity.result at the pinned TrureTuring revision.",
+    "domains": "The word is Nat → Fin 4. Lengths and orders are natural numbers, factors are finite words of fixed length, and patterns range over all lengths through the current order.",
+    "nonvacuity": "Every height from two upwards requires an actual word and at least one infinite set of strict lengths. The unboundedness condition demands a witness for each natural bound.",
+    "preparer": "site-publication-7be178a49e3d4d8f87d64b3750f2d1ad0a01b20f",
+    "reviewer": "site-review-9J5meFuCe3NUMnUjKv0OzoAEo8hKFAjJW_HdCjgNPUE",
+    "source_sha256": "6d378edeeb328b02f04dcdf76e6723c44fac83fe90415011ed65717d525c4003",
+    "target_digest": "a5b7380e95d61ea70fccaddac5bbc87f705f29712d73353bc64e446b21d60421"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Rigo",
+      "Manon Stipulanti",
+      "Markus A. Whiteland"
+    ],
+    "locator": "§7.1, Question C, p. 30, existence part at heights ℓ ≥ 2. See also Remark 7.1 (p. 30) and the pure morphic follow-up (pp. 30–31).",
+    "path": "README.md",
+    "prior_credit": "The authors prove a pure morphic example at height three in Theorem 7.4. Their Remark 7.1 implies that equality at height one forces ultimate periodicity, which gives bounded factor complexity and contradicts the unboundedness condition. The cited TrureTuring result proves the existence part at every height at least two with at most four letters. The companion morphic_result gives a letter-to-letter coding of a morphism fixed point.",
+    "revision": "7be178a49e3d4d8f87d64b3750f2d1ad0a01b20f",
+    "sha256": "6d378edeeb328b02f04dcdf76e6723c44fac83fe90415011ed65717d525c4003"
+  },
+  "source_digest": "6d378edeeb328b02f04dcdf76e6723c44fac83fe90415011ed65717d525c4003",
+  "sources": {
+    "README.md": {
+      "sha256": "6d378edeeb328b02f04dcdf76e6723c44fac83fe90415011ed65717d525c4003"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- The factor and profile definitions follow TrureTuring (Apache-2.0),\n   D5/S1/Words/Complexity/{MorseHedlund,VivionBinomialConverseFails}.lean at\n   0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. -/\n\n/-- The length-`n` contiguous factor at starting index `i`. -/\ndef RigoStipulantiWhitelandC.wordFactor {A : Type*} (word : Nat → A)\n    (n i : Nat) : Fin n → A :=\n  fun k => word (i + k)\n\n/-- The distinct occurring factors of length `n`. -/\nnoncomputable def RigoStipulantiWhitelandC.wordFactorSet {A : Type*} [Fintype A]\n    (word : Nat → A) (n : Nat) : Finset (Fin n → A) := by\n  classical\n  exact Finset.univ.filter fun w => ∃ i, w = RigoStipulantiWhitelandC.wordFactor word n i\n\n/-- The number of increasing position selections in the second list spelling the first list. -/\ndef RigoStipulantiWhitelandC.scatteredCount {A : Type*} [DecidableEq A] : List A → List A → Nat\n  | [], _ => 1\n  | _ :: _, [] => 0\n  | letter :: pattern, first :: source =>\n      RigoStipulantiWhitelandC.scatteredCount (letter :: pattern) source +\n        if letter = first then RigoStipulantiWhitelandC.scatteredCount pattern source else 0\n\n/-- The scattered subword counts for all patterns of length at most `k`. -/\ndef RigoStipulantiWhitelandC.binomialProfile {A : Type*} [DecidableEq A] {n : Nat}\n    (k : Nat) (factor : Fin n → A) :\n    (length : Fin (k + 1)) → (Fin length.val → A) → Nat :=\n  fun _ pattern => RigoStipulantiWhitelandC.scatteredCount (List.ofFn pattern) (List.ofFn factor)\n\n/-- The number of binomial equivalence classes among the occurring factors. -/\nnoncomputable def RigoStipulantiWhitelandC.binomialAt {A : Type*} [Fintype A] [DecidableEq A]\n    (word : Nat → A) (k n : Nat) : Nat := by\n  classical\n  exact ((RigoStipulantiWhitelandC.wordFactorSet word n).image\n    (RigoStipulantiWhitelandC.binomialProfile k)).card\n\n/-- The number of distinct occurring factors of length `n`. -/\nnoncomputable def RigoStipulantiWhitelandC.factorComplexity (word : Nat → Fin 4) (n : Nat) : Nat :=\n  (RigoStipulantiWhitelandC.wordFactorSet word n).card\n\n/-- Question C in arXiv:2201.04603v2, for levels at least two and with four available letters. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ell : Nat, 2 ≤ ell → ∃ word : Nat → Fin 4,\n    (∀ bound : Nat, ∃ n : Nat, bound < RigoStipulantiWhitelandC.binomialAt word 1 n) ∧\n    (∀ j : Nat, 1 ≤ j → j < ell →\n      Set.Infinite {n | RigoStipulantiWhitelandC.binomialAt word j n <\n        RigoStipulantiWhitelandC.binomialAt word (j + 1) n}) ∧\n    (∀ n : Nat, RigoStipulantiWhitelandC.binomialAt word ell n =\n      RigoStipulantiWhitelandC.factorComplexity word n)\n",
+    "state": "preparing",
+    "target_digest": "a5b7380e95d61ea70fccaddac5bbc87f705f29712d73353bc64e446b21d60421"
+  },
+  "target_id": "proposition"
+}

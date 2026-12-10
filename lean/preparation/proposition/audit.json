@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is included, and the word is defined at each later index.",
+      "clause": "word-domain",
+      "conclusion": "All three properties of the hierarchy refer to that same witness word.",
+      "definitions": "A function from Nat to Fin 4 supplies a letter at each nonnegative index.",
+      "dependencies": "Nat and Fin come from Mathlib and are used directly in wishpool_target_prop.",
+      "hypotheses": "The witness has four available letters and may use any subset of them.",
+      "nonvacuity": "The alphabet is inhabited and the unboundedness and separation conditions constrain its words.",
+      "quantifiers": "For each eligible height the existential variable denotes a single infinite word.",
+      "scope_and_credit": "The paper uses a finite alphabet. The at-most-four-letter bound is supplied by the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 has no offsets and the unique empty factor occurs at index zero.",
+      "clause": "factors",
+      "conclusion": "A factor is an element of the finite set and contributes once to the factor complexity regardless of how often it occurs.",
+      "definitions": "wordFactor reads word at starting index plus offset, giving the contiguous letters. wordFactorSet takes the set of all realized factors.",
+      "dependencies": "Mathlib finite functions and Finset filtering construct the factor set. factorComplexity takes its cardinality.",
+      "hypotheses": "The alphabet is finite, so all candidate words of a fixed finite length form a finite function space.",
+      "nonvacuity": "Every natural length has a factor starting at zero because the word is defined at every natural index.",
+      "quantifiers": "For every natural length, a factor belongs to the set exactly when some natural starting index realizes it.",
+      "scope_and_credit": "The language and factor complexity come from the introduction on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty pattern has one selection in any list. A nonempty pattern has zero selections in an empty list.",
+      "clause": "scattered-count",
+      "conclusion": "The coefficient writes the source above the pattern. Lean takes the pattern first and the source second.",
+      "definitions": "The first summand skips the source head. The second uses that head if it equals the first letter of the pattern.",
+      "dependencies": "List.ofFn turns finite words into lists, whose heads are handled by the local scatteredCount recurrence.",
+      "hypotheses": "The two words use the same alphabet with decidable equality for comparing the heads of lists.",
+      "nonvacuity": "A matching one-letter pattern in a one-letter source gives one selection by both the recurrence and the source definition.",
+      "quantifiers": "For arbitrary finite source and pattern lists the recurrence counts the increasing selections spelling the pattern.",
+      "scope_and_credit": "The coefficient is Definition 1.1 on page 2. The Lean code credits the TrureTuring owner in the frozen Target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one includes the single-letter counts and the common empty-pattern count. Patterns longer than a factor have zero occurrences.",
+      "clause": "profiles",
+      "conclusion": "binomialAt counts the image of the finite factor set under the profile map, giving the number of represented equivalence classes.",
+      "definitions": "Equality of profiles is equality of all the scattered counts in Definition 1.2. Every distinct profile identifies a represented class.",
+      "dependencies": "Fin (k + 1), scatteredCount, and Finset.image supply the pattern lengths, the counts, and the distinct profiles.",
+      "hypotheses": "Compared factors have the same fixed length n and all patterns use the factor alphabet.",
+      "nonvacuity": "The factor at starting index zero realizes at least one profile at every length.",
+      "quantifiers": "For each order k a profile considers every length from zero through k and every pattern of each such length.",
+      "scope_and_credit": "Definitions 1.2 and 1.3 on page 3 specify the profile equivalence and class count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero gives a count of one at every level and so is outside each set of strict lengths.",
+      "clause": "comparison",
+      "conclusion": "The smaller value is at level j and the larger value is at level j plus one at each witnessing length.",
+      "definitions": "The strict comparison of the two functions is infinitude of the set of witnessing lengths.",
+      "dependencies": "Set.Infinite from Mathlib is applied to a set defined using binomialAt and natural-number strict order.",
+      "hypotheses": "The two functions used here are successive binomial complexities of the same word.",
+      "nonvacuity": "An inequality at any finite set of lengths leaves the infinitude requirement unsatisfied.",
+      "quantifiers": "The set ranges over precisely the natural lengths whose counts satisfy the strict inequality.",
+      "scope_and_credit": "Definition 1.4 on page 4 defines this comparison for functions from natural numbers to natural numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Height two is included. At height one Remark 7.1 forces ultimate periodicity from the terminal equality, which bounds first complexity.",
+      "clause": "height-and-witness",
+      "conclusion": "The frozen proposition asserts existence at every eligible height with all three properties simultaneously.",
+      "definitions": "Integers at least two in the prose are represented by Nat with the same lower bound in Lean.",
+      "dependencies": "The local proposition uses Nat order and the finite alphabet. The separate solution imports the existence theorem.",
+      "hypotheses": "The guard 2 ≤ ell sets the height range for the three required properties of the witness.",
+      "nonvacuity": "The guard is satisfied at two, where a witness must meet the strict comparison from order one to order two.",
+      "quantifiers": "The universal quantifier over ell precedes the existence of a word, so the witness may vary with the height.",
+      "scope_and_credit": "Question C prints ell at least one. This target registers the feasible range with the four-letter bound from the upstream construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero has complexity one and therefore cannot witness a bound of one or greater.",
+      "clause": "unbounded-first-level",
+      "conclusion": "The Lean inequality puts the bound on the smaller side, giving first complexity strictly larger than M.",
+      "definitions": "First binomial complexity counts classes determined by single-letter multiplicities in length-n factors.",
+      "dependencies": "The assertion uses binomialAt at level one and strict order on natural numbers.",
+      "hypotheses": "Order one is fixed and the condition concerns the same word chosen under the height quantifier.",
+      "nonvacuity": "Any proposed global natural upper bound is exceeded at some length, so constant first complexity cannot satisfy the condition.",
+      "quantifiers": "Each natural bound has a possibly different natural witness length above that bound in complexity.",
+      "scope_and_credit": "This is the unboundedness requirement immediately preceding the displayed chain of Question C on page 30.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height two the only required pair is one to two. The guard excludes a pair starting at ell.",
+      "clause": "adjacent-levels",
+      "conclusion": "Each required pair has infinitely many lengths of strict separation in the correct direction. The witnessing set may vary with the pair.",
+      "definitions": "Successive levels are the values of binomialAt at j and j plus one, compared by Definition 1.4.",
+      "dependencies": "The clause uses binomialAt and Set.Infinite after the universal quantifier on j.",
+      "hypotheses": "The range starts at one and ends at the pair with higher order ell for the given witness word.",
+      "nonvacuity": "The pair beginning at one is present for every eligible height, and the strict-length set must be infinite.",
+      "quantifiers": "The natural order j is universally quantified and guarded by 1 ≤ j and j < ell.",
+      "scope_and_credit": "This is the indexed expansion of the adjacent relations displayed in Question C on page 30.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton set containing the empty factor makes both counts equal to one at length zero.",
+      "clause": "terminal-equality",
+      "conclusion": "The two functions agree pointwise, which requires the terminal profile to distinguish every pair of different same-length factors.",
+      "definitions": "The left count is the number of distinct profiles at order ell and the right count is the number of distinct factors.",
+      "dependencies": "The assertion uses the factor set cardinality and the cardinality of its order-ell profile image.",
+      "hypotheses": "Both counts are taken at the same length for the same witness and the profile order is the fixed height ell.",
+      "nonvacuity": "The preceding strict comparison at the last adjacent pair precludes equality already at a lower level.",
+      "quantifiers": "The equality is universal in natural factor length at the word and height already chosen.",
+      "scope_and_credit": "The source writes equality of the two functions. Theorem 7.4 proves height three and the pinned TrureTuring theorem covers every registered height.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0a57fa8dcaca8e1e056bfa7508a84f7482e41d112a2902463f3b14ab83ce3595",
+  "repository": "lean4human/L4H-20261209-204514-38FA-RigoStipulantiWhitelandBinomialHierarchy",
+  "reviewer_operation": "site-review-9J5meFuCe3NUMnUjKv0OzoAEo8hKFAjJW_HdCjgNPUE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses cover the alphabet, infinite word, factor set and count, scattered coefficients, profile classes, and comparison, together with the scoped height and witness quantifiers and all three required properties. They account for the empty word and length zero. The original Question C starts at height one, which Remark 7.1 excludes under unboundedness. Theorem 7.4 gives the height-three example. Four available letters and heights at least two delimit this registration, with the morphic form and pure morphic refinement recorded at their separate source coordinates.",
+  "source_digest": "6d378edeeb328b02f04dcdf76e6723c44fac83fe90415011ed65717d525c4003",
+  "target_id": "proposition"
+}
